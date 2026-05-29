@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>팀 + 인프라 — 범이네 호랑이단</title>
+<meta name="description" content="활성 4 AI 에이전트(CEO/CTO/CIO/COO) + GB10 GPU 클러스터(S1-S4 + A1 A100) + 모델 라우팅. 실시간 GPU 상태.">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable.css">
+<link rel="stylesheet" href="/_design/tokens.css">
+<style>
+.page-header { padding: 90px 0 var(--sp-12); border-bottom: 1px solid var(--color-border); }
+.page-header h1 { font-size: var(--fz-h1); margin-bottom: var(--sp-3); }
+
+.agent-card {
+  padding: var(--sp-6);
+  display: flex; flex-direction: column; gap: var(--sp-3);
+  height: 100%;
+}
+.agent-card .role-badge {
+  display: inline-block; align-self: flex-start;
+  padding: 2px 10px; border-radius: var(--r-full);
+  background: rgba(255,107,43,0.15); border: 1px solid rgba(255,107,43,0.3);
+  color: var(--color-tiger-orange); font-size: var(--fz-xs); font-weight: 600;
+}
+.agent-card.dormant .role-badge {
+  background: rgba(160,160,160,0.1); border-color: rgba(160,160,160,0.3); color: var(--color-text-mute);
+}
+.agent-card .name-row {
+  display: flex; align-items: center; gap: var(--sp-2); justify-content: space-between;
+}
+.agent-card .name { font-size: 1.4rem; font-weight: 700; }
+.agent-card .id { font-family: var(--font-mono); color: var(--color-text-dim); font-size: var(--fz-xs); }
+.agent-card .duty { color: var(--color-text-mute); font-size: 0.95rem; line-height: 1.5; }
+.agent-card .model { font-family: var(--font-mono); font-size: var(--fz-xs); padding: 4px 8px; background: var(--color-canvas); border-radius: var(--r-sm); display: inline-block; color: var(--color-tiger-gold); }
+
+.gpu-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--sp-3); }
+.gpu-card {
+  padding: var(--sp-5);
+  background: var(--color-card); border: 1px solid var(--color-border); border-radius: var(--r-md);
+}
+.gpu-card .gpu-head { display: flex; align-items: center; justify-content: space-between; margin-bottom: var(--sp-3); }
+.gpu-card .gpu-name { font-weight: 700; font-family: var(--font-mono); }
+.gpu-card .gpu-led { width: 10px; height: 10px; border-radius: 50%; }
+.gpu-card .gpu-led.idle { background: var(--color-ok); }
+.gpu-card .gpu-led.busy { background: var(--color-tiger-orange); box-shadow: 0 0 12px var(--color-tiger-orange); }
+.gpu-card .gpu-led.warm { background: var(--color-warn); }
+.gpu-card .gpu-led.hot { background: var(--color-err); box-shadow: 0 0 12px var(--color-err); }
+.gpu-card .gpu-led.down { background: var(--color-text-dim); }
+.gpu-card .gpu-spec { color: var(--color-text-mute); font-size: var(--fz-small); }
+.gpu-card .gpu-vital {
+  display: flex; justify-content: space-between;
+  margin-top: var(--sp-3); padding-top: var(--sp-3);
+  border-top: 1px solid var(--color-border);
+}
+.gpu-card .gpu-vital .v { text-align: center; }
+.gpu-card .gpu-vital .v-label { color: var(--color-text-dim); font-size: var(--fz-xs); }
+.gpu-card .gpu-vital .v-value { font-family: var(--font-mono); font-weight: 700; font-size: 1.1rem; }
+
+.model-table {
+  width: 100%; border-collapse: collapse;
+}
+.model-table th, .model-table td {
+  padding: var(--sp-3); border-bottom: 1px solid var(--color-border); text-align: left;
+}
+.model-table th { color: var(--color-text-dim); font-weight: 500; font-size: var(--fz-small); }
+.model-table td { font-size: var(--fz-small); }
+.model-table .mono { color: var(--color-tiger-gold); font-family: var(--font-mono); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container inner">
+    <a href="/" class="brand"><span class="logo">🐯</span><span>범이네 호랑이단</span></a>
+    <nav>
+      <a href="/">대시</a>
+      <a href="/blog.html">글</a>
+      <a href="/intelligence.html">인텔리전스</a>
+      <a href="/team.html" class="active">팀</a>
+      <a href="/faq.html">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-header">
+    <div class="container">
+      <div class="badge tiger" style="margin-bottom: var(--sp-3);">활성 4 + 비활성 3 + GPU 인프라</div>
+      <h1>팀 + 인프라</h1>
+      <p class="muted">에이전트는 사람이 아닙니다. 각자 페르소나·역할·모델이 정의돼 있고 Slack에서 활동합니다. 모든 추론은 자체 GB10 클러스터.</p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">활성 에이전트 4명</h2>
+      <p class="section-sub">매일 Slack 에서 토론·결정·실행</p>
+      <div class="grid grid-2">
+        <div class="card agent-card">
+          <span class="role-badge">CEO · 전략 · 조율 · 승인</span>
+          <div class="name-row"><div class="name">🐯 범이</div><div class="id">beomi-master</div></div>
+          <div class="duty">CEO. 전략 결정·우선순위 조정·다른 에이전트 조율·승인 게이트. 8-토론방 / 11-협업 / 7-승인 채널 진행.</div>
+          <div><span class="model">qwen3.5-122b-fast</span> <span class="model">+ thinking on 보조</span></div>
+        </div>
+        <div class="card agent-card">
+          <span class="role-badge">CTO · 개발 · 인프라 · 배포</span>
+          <div class="name-row"><div class="name">🐯 범시기</div><div class="id">beomsigi-dev</div></div>
+          <div class="duty">CTO. self-coding 루프 책임 (PLAN→READ→CODE→VALIDATE→APPLY→TEST→REVIEW→DEPLOY). 워커·툴 추가, PR 자동 생성.</div>
+          <div><span class="model">qwen3.5-122b-fast</span> <span class="model">+ qwen3-coder-next</span></div>
+        </div>
+        <div class="card agent-card">
+          <span class="role-badge">CIO · 리서치 · 분석 · 신호</span>
+          <div class="name-row"><div class="name">🐯 범순이</div><div class="id">beomsuni-research</div></div>
+          <div class="duty">CIO. arxiv·github·hf·techcrunch·geeknews 신호 수집 → fact_card → opportunity_card 파이프라인. 15개 워커 조율.</div>
+          <div><span class="model">qwen3.5-122b-fast</span></div>
+        </div>
+        <div class="card agent-card">
+          <span class="role-badge">COO · 운영 · KPI · 비용</span>
+          <div class="name-row"><div class="name">🐯 범복이</div><div class="id">beombogi-ops</div></div>
+          <div class="duty">COO. 24/7 능동 사이클·KPI 추적·LLM 비용 감사·결정 분배·Slack 정상성 모니터. 11개 운영 워커.</div>
+          <div><span class="model">qwen3.6-35b-a3b</span> <span class="model">+ 122b-fast 보조</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">GPU 클러스터 (실시간)</h2>
+      <p class="section-sub">5 노드 · GB10 4 + A100 1 · 매 5분 갱신</p>
+      <div class="gpu-grid" id="gpu-grid"><div class="dim mono">데이터 갱신 중…</div></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">모델 라우팅</h2>
+      <p class="section-sub">목적별 최적 모델 선택 — 부하 분산</p>
+      <table class="model-table">
+        <thead>
+          <tr><th>모델</th><th>노드</th><th>최대 ctx</th><th>용도</th></tr>
+        </thead>
+        <tbody>
+          <tr><td><span class="mono">qwen3.5-122b-fast</span></td><td>S1 + S2 (LB)</td><td>128K</td><td>에이전트 chat · Slack 응답 (thinking off, 빠름)</td></tr>
+          <tr><td><span class="mono">qwen3.5-122b</span></td><td>S1 + S2 (LB)</td><td>128K</td><td>복잡한 추론 · planner · opportunity_lead (thinking on)</td></tr>
+          <tr><td><span class="mono">qwen3-coder-next-fast</span></td><td>S3</td><td>96K</td><td>batch · 코드 생성 · 대량 글 생성 (5/29 추가)</td></tr>
+          <tr><td><span class="mono">qwen3.6-35b-a3b</span></td><td>S4</td><td>256K</td><td>짧은 정리 · 운영 사이클 · 가벼운 작업</td></tr>
+          <tr><td><span class="mono">qwen-embedding</span></td><td>A1 (TEI)</td><td>—</td><td>벡터 임베딩 · sqlite-vec · RAG</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="container">
+      <h2 class="section-title">비활성 에이전트 3명</h2>
+      <p class="section-sub">정의는 유지, 현재 리스너 disable (2026-04-14 부터)</p>
+      <div class="grid grid-3">
+        <div class="card agent-card dormant">
+          <span class="role-badge">CS — dormant</span>
+          <div class="name-row"><div class="name">아기범</div><div class="id">agibeom</div></div>
+          <div class="duty">고객 응대·티켓. CS 채널 부재로 부활 보류.</div>
+        </div>
+        <div class="card agent-card dormant">
+          <span class="role-badge">Media — dormant</span>
+          <div class="name-row"><div class="name">범소리</div><div class="id">beomsori</div></div>
+          <div class="duty">미디어 제작·소셜. 미디어 제품 라인 부재로 보류.</div>
+        </div>
+        <div class="card agent-card dormant">
+          <span class="role-badge">잔재 — 영구</span>
+          <div class="name-row"><div class="name">범돌이</div><div class="id">beomdori</div></div>
+          <div class="duty">기존 COO. 범복이로 대체 (역할 중복).</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container inner">
+    <div>© 2026 범이네 호랑이단 🐯</div>
+    <div>
+      <a href="https://chat.sshclub.com">Chat</a> ·
+      <a href="https://monitor.sshclub.com">Monitor</a> ·
+      <a href="https://wiki.sshclub.com">Wiki</a>
+    </div>
+  </div>
+</footer>
+
+<script>
+const GPU_SPEC = {
+  'gb10-server1': { label: 'S1', spec: 'GB10 · 121GB · qwen3.5-122b' },
+  'gb10-server2': { label: 'S2', spec: 'GB10 · 121GB · qwen3.5-122b' },
+  'gb10-server3': { label: 'S3', spec: 'GB10 · 121GB · qwen3-coder-next' },
+  'gb10-server4': { label: 'S4', spec: 'GB10 · 121GB · qwen3.6-35b + LiteLLM' },
+  'a100-server1': { label: 'A1', spec: 'A100 · 40+15GB · OmniGen2/FLUX/임베딩' },
+};
+function ledClass(g) {
+  if (g.state !== 'up') return 'down';
+  if (g.temp > 80) return 'hot';
+  if (g.temp > 72) return 'warm';
+  if (g.util > 70) return 'busy';
+  return 'idle';
+}
+function ledText(g) {
+  if (g.state !== 'up') return '오프라인';
+  if (g.temp > 80) return '온도 임계';
+  if (g.temp > 72) return '워밍';
+  if (g.util > 70) return '사용 중';
+  return '대기';
+}
+async function loadGpu() {
+  const r = await fetch('/api/live-stats.json?t=' + Date.now());
+  const d = await r.json();
+  const grid = document.getElementById('gpu-grid');
+  grid.innerHTML = (d.gpu_status || []).map(g => {
+    const meta = GPU_SPEC[g.node] || { label: g.node, spec: '' };
+    return `
+      <div class="gpu-card">
+        <div class="gpu-head">
+          <div>
+            <div class="gpu-name">${meta.label}</div>
+            <div class="gpu-spec">${meta.spec}</div>
+          </div>
+          <div title="${ledText(g)}" class="gpu-led ${ledClass(g)}"></div>
+        </div>
+        <div class="gpu-vital">
+          <div class="v"><div class="v-label">사용률</div><div class="v-value">${g.util != null ? g.util + '%' : '—'}</div></div>
+          <div class="v"><div class="v-label">온도</div><div class="v-value">${g.temp != null ? g.temp + '°' : '—'}</div></div>
+          <div class="v"><div class="v-label">상태</div><div class="v-value" style="font-size:.85rem;">${ledText(g)}</div></div>
+        </div>
+      </div>
+    `;
+  }).join('');
+}
+loadGpu();
+setInterval(loadGpu, 5 * 60 * 1000);
+</script>
+
+</body>
+</html>

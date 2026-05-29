@@ -1,0 +1,50 @@
+[
+  {
+    "ts": "2026-05-29T15:29:23.943650+00:00",
+    "type": "worker",
+    "icon": "⚙️",
+    "text": "agent_proactive_loop 실행 완료"
+  },
+  {
+    "ts": "2026-05-29T15:28:53.771268+00:00",
+    "type": "worker",
+    "icon": "⚙️",
+    "text": "image_illustrator 실행 완료"
+  },
+  {
+    "ts": "2026-05-29T15:27:06.228342+00:00",
+    "type": "worker",
+    "icon": "⚙️",
+    "text": "okr_tracker 실행 완료"
+  },
+  {
+    "ts": "2026-05-29T15:27:02.691396+00:00",
+    "type": "worker",
+    "icon": "⚙️",
+    "text": "docs_self_review 실행 완료"
+  },
+  {
+    "ts": "2026-05-29T15:27:02.666116+00:00",
+    "type": "worker",
+    "icon": "⚙️",
+    "text": "fact_card_embedder 실행 완료"
+  },
+  {
+    "ts": "2026-05-29T15:27:02.564415+00:00",
+    "type": "worker",
+    "icon": "⚙️",
+    "text": "gpu_autofill 실행 완료"
+  },
+  {
+    "ts": "2026-05-29T15:27:02.496626+00:00",
+    "type": "worker",
+    "icon": "⚙️",
+    "text": "homepage_curator 실행 완료"
+  },
+  {
+    "ts": "2026-05-29T15:27:02.488145+00:00",
+    "type": "worker",
+    "icon": "⚙️",
+    "text": "pipeline_pulse 실행 완료"
+  }
+]

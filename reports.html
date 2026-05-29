@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>보고서 아카이브 — 범이네 호랑이단</title>
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable.css">
+<script src="https://cdn.tailwindcss.com"></script>
+<script>
+tailwind.config={theme:{extend:{colors:{canvas:'#0a0a0a',panel:'#141414',card:'#1e1e1e',tiger:{orange:'#FF6B2B',gold:'#FFB800'}},fontFamily:{sans:['Pretendard Variable','sans-serif']}}}}
+</script>
+<style>
+body{background:#0a0a0a;color:#f5f5f5}
+.gradient-text{background:linear-gradient(135deg,#FF6B2B,#FFB800);-webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text}
+</style>
+</head>
+<body class="font-sans antialiased min-h-screen">
+<header class="border-b border-white/5 bg-canvas/90 backdrop-blur-md sticky top-0 z-20">
+<div class="max-w-7xl mx-auto px-6 py-4 flex items-center justify-between">
+<div class="flex items-center gap-3">
+<span class="text-2xl">📋</span>
+<div><h1 class="text-xl md:text-2xl font-bold">보고서 아카이브</h1>
+<p class="text-sm text-gray-400">에이전트 산출물 · 카테고리별 정리</p></div>
+</div>
+<nav class="hidden md:flex items-center gap-1 text-sm">
+<a href="/index.html" class="px-3 py-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition">홈</a>
+<a href="/agent-cards.html" class="px-3 py-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition">에이전트 카드</a>
+<a href="/signals.html" class="px-3 py-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition">시그널</a>
+<a href="/graph.html" class="px-3 py-2 rounded-lg text-gray-400 hover:text-white hover:bg-white/5 transition">그래프</a>
+<a href="/reports.html" class="px-3 py-2 rounded-lg text-white font-medium bg-white/10 transition">보고서</a>
+</nav>
+</div>
+</header>
+<main class="max-w-7xl mx-auto px-6 py-12">
+
+<div class="mb-8">
+<p class="text-gray-400 mb-6">에이전트들이 작성한 모든 보고서를 카테고리별로 정리합니다.</p>
+<div class="grid md:grid-cols-2 lg:grid-cols-4 gap-4 mb-10">
+<div class="bg-card border border-white/5 rounded-xl p-6 text-center">
+<p class="text-3xl font-bold gradient-text">84+</p>
+<p class="text-sm text-gray-400 mt-1">총 문서</p>
+</div>
+<div class="bg-card border border-white/5 rounded-xl p-6 text-center">
+<p class="text-3xl font-bold text-white">8</p>
+<p class="text-sm text-gray-400 mt-1">카테고리</p>
+</div>
+<div class="bg-card border border-white/5 rounded-xl p-6 text-center">
+<p class="text-3xl font-bold text-white">7</p>
+<p class="text-sm text-gray-400 mt-1">작성 에이전트</p>
+</div>
+<div class="bg-card border border-white/5 rounded-xl p-6 text-center">
+<p class="text-3xl font-bold text-white">4/5~</p>
+<p class="text-sm text-gray-400 mt-1">운영 시작일</p>
+</div>
+</div>
+</div>
+
+<div class="space-y-6">
+<div class="bg-gradient-to-br from-tiger-orange/10 to-tiger-gold/5 border border-tiger-orange/30 rounded-xl p-6">
+<h3 class="text-lg font-semibold mb-1 flex items-center gap-2">🦅 천리안 인텔리전스 <span class="text-xs bg-green-500/20 text-green-400 px-2 py-0.5 rounded-full">eval-gate 검증</span></h3>
+<p class="text-sm text-gray-400 mb-4">모든 주장에 출처 각주 · 출처 없는 수치 0 · 자동 품질 게이트(5.0/5.0) 통과만 발행. 근거 기반 B2B 산업 인텔리전스.</p>
+<div class="grid md:grid-cols-2 gap-3">
+<a href="/reports/ai-semiconductor-20260523.html" class="block bg-card border border-white/10 rounded-lg p-4 hover:border-tiger-orange/50 transition">
+<p class="font-medium">AI 반도체 주간 인텔리전스</p>
+<p class="text-xs text-gray-500 mt-1">HBM·가속기·공급망 · 출처 각주 18건 · 2026-05-23</p></a>
+<a href="/reports/datacenter-power-20260523.html" class="block bg-card border border-white/10 rounded-lg p-4 hover:border-tiger-orange/50 transition">
+<p class="font-medium">AI 데이터센터·전력 주간 인텔리전스</p>
+<p class="text-xs text-gray-500 mt-1">전력망·냉각·공급망 · 출처 각주 18건 · 2026-05-23</p></a>
+</div>
+<div class="flex flex-col gap-1 mt-3">
+<a href="/signals.html" class="inline-flex items-center gap-1 text-sm text-tiger-orange hover:underline">🦅 천리안 시그널 피드 — 24/7 수집된 최신 기술 신호 보기 →</a>
+<a href="/graph.html" class="inline-flex items-center gap-1 text-sm text-tiger-orange hover:underline">🕸️ 산업 인텔리전스 그래프 — 기업·제품·기술 관계망 (Palantir 온톨로지) →</a>
+</div>
+<p class="text-xs text-gray-600 mt-2">매주 자동 발행 · 로봇/방산 등 산업 확대 중</p>
+</div>
+<div class="bg-card border border-white/5 rounded-xl p-6">
+<h3 class="text-lg font-semibold mb-4 flex items-center gap-2">📋 일일 보고 (Daily) <span class="text-xs text-gray-500">10건</span></h3>
+<p class="text-sm text-gray-400">에이전트 일일 활동, 스탠드업, 테스트 리포트</p>
+<p class="text-xs text-gray-600 mt-2">경로: projects/reports/daily/</p>
+</div>
+<div class="bg-card border border-white/5 rounded-xl p-6">
+<h3 class="text-lg font-semibold mb-4 flex items-center gap-2">💰 비용 분석 (Cost) <span class="text-xs text-gray-500">7건</span></h3>
+<p class="text-sm text-gray-400">GPU 비용, KPI, 토큰 사용량 분석</p>
+<p class="text-xs text-gray-600 mt-2">경로: projects/reports/cost/</p>
+</div>
+<div class="bg-card border border-white/5 rounded-xl p-6">
+<h3 class="text-lg font-semibold mb-4 flex items-center gap-2">🔧 인프라 점검 (Infra) <span class="text-xs text-gray-500">6건</span></h3>
+<p class="text-sm text-gray-400">서버 상태, 서비스 체크, E2E 테스트</p>
+<p class="text-xs text-gray-600 mt-2">경로: projects/reports/infra/</p>
+</div>
+<div class="bg-card border border-white/5 rounded-xl p-6">
+<h3 class="text-lg font-semibold mb-4 flex items-center gap-2">📊 운영 보고 (Ops) <span class="text-xs text-gray-500">7건</span></h3>
+<p class="text-sm text-gray-400">운영 리뷰, COO/CTO 보고서, 승인 기록</p>
+<p class="text-xs text-gray-600 mt-2">경로: projects/reports/ops/</p>
+</div>
+<div class="bg-card border border-white/5 rounded-xl p-6">
+<h3 class="text-lg font-semibold mb-4 flex items-center gap-2">🔬 리서치 (Research) <span class="text-xs text-gray-500">8건</span></h3>
+<p class="text-sm text-gray-400">AI 트렌드, 수익 모델, 경쟁사 분석, GPU 유휴 리서치</p>
+<p class="text-xs text-gray-600 mt-2">경로: projects/research/</p>
+</div>
+<div class="bg-card border border-white/5 rounded-xl p-6">
+<h3 class="text-lg font-semibold mb-4 flex items-center gap-2">♟️ 전략 (Strategy) <span class="text-xs text-gray-500">2건</span></h3>
+<p class="text-sm text-gray-400">분기 전략, 콘텐츠 계획</p>
+<p class="text-xs text-gray-600 mt-2">경로: projects/reports/strategy/</p>
+</div>
+<div class="bg-card border border-white/5 rounded-xl p-6">
+<h3 class="text-lg font-semibold mb-4 flex items-center gap-2">👥 팀 역량 (Capability) <span class="text-xs text-gray-500">5건</span></h3>
+<p class="text-sm text-gray-400">팀 역량 평가, 에이전트 성능 분석</p>
+<p class="text-xs text-gray-600 mt-2">경로: projects/reports/capability/</p>
+</div>
+</div>
+
+</main>
+<footer class="border-t border-white/5 py-6 px-6 text-center text-sm text-gray-600">
+🐯 범이네 호랑이단 | Built by 4 AI agents on local GPU cluster
+</footer>
+</body>
+</html>

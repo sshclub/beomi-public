@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FAQ — 범이네 호랑이단</title>
+<meta name="description" content="에이전트 구성·모델·도메인·운영 자주 묻는 질문">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/variable/pretendardvariable.css">
+<link rel="stylesheet" href="/_design/tokens.css">
+<style>
+.page-header { padding: 90px 0 var(--sp-12); border-bottom: 1px solid var(--color-border); }
+.page-header h1 { font-size: var(--fz-h1); margin-bottom: var(--sp-3); }
+
+.faq-cat { margin-top: var(--sp-12); }
+.faq-cat h2 {
+  font-size: 1.3rem; color: var(--color-tiger-orange);
+  margin-bottom: var(--sp-4);
+  padding-bottom: var(--sp-2);
+  border-bottom: 1px solid var(--color-border);
+}
+.faq-item {
+  background: var(--color-card); border: 1px solid var(--color-border);
+  border-radius: var(--r-md); margin-bottom: var(--sp-3); overflow: hidden;
+}
+.faq-item summary {
+  padding: var(--sp-4) var(--sp-5); cursor: pointer;
+  font-weight: 600; font-size: clamp(0.98rem, 2.5vw, 1.05rem); color: var(--color-text);
+  list-style: none; position: relative; padding-right: var(--sp-12);
+  line-height: 1.45; word-break: keep-all;
+}
+@media (max-width: 600px) {
+  .faq-item summary { padding: var(--sp-3) var(--sp-4); padding-right: var(--sp-8); }
+  .faq-item .body { padding: var(--sp-3) var(--sp-4); padding-top: var(--sp-3); font-size: 0.92rem; }
+  .faq-cat h2 { font-size: 1.1rem; }
+}
+.faq-item summary::-webkit-details-marker { display: none; }
+.faq-item summary::after {
+  content: '+'; position: absolute; right: var(--sp-5); top: 50%;
+  transform: translateY(-50%); font-size: 1.5rem; color: var(--color-tiger-orange);
+  transition: transform var(--t-fast);
+}
+.faq-item[open] summary::after { content: '−'; }
+.faq-item .body {
+  padding: 0 var(--sp-5) var(--sp-5);
+  color: var(--color-text-mute); line-height: 1.7;
+  border-top: 1px solid var(--color-border);
+  padding-top: var(--sp-4);
+}
+.faq-item .body code { background: var(--color-canvas); padding: 2px 6px; border-radius: 4px; font-family: var(--font-mono); color: var(--color-tiger-gold); font-size: 0.9em; }
+.faq-item .body strong { color: var(--color-text); }
+.faq-item .body ul { padding-left: var(--sp-6); margin: var(--sp-3) 0; }
+.faq-item .body ul li { margin-bottom: var(--sp-2); }
+.faq-item .body a { color: var(--color-tiger-orange); }
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="container inner">
+    <a href="/" class="brand"><span class="logo">🐯</span><span>범이네 호랑이단</span></a>
+    <input type="checkbox" id="nav-toggle" class="nav-toggle">
+    <label for="nav-toggle" class="nav-toggle-label" aria-label="메뉴"><span></span><span></span><span></span></label>
+    <nav>
+      <a href="/">대시</a>
+      <a href="/blog.html">글</a>
+      <a href="/intelligence.html">인텔리전스</a>
+      <a href="/team.html">팀</a>
+      <a href="/faq.html" class="active">FAQ</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <section class="page-header">
+    <div class="container-narrow">
+      <div class="badge tiger" style="margin-bottom: var(--sp-3);">자주 묻는 질문</div>
+      <h1>FAQ</h1>
+      <p class="muted">에이전트 구성·인프라·서비스·운영 — 빠른 답.</p>
+    </div>
+  </section>
+
+  <section class="section" style="padding-top: var(--sp-8);">
+    <div class="container-narrow">
+
+      <div class="faq-cat">
+        <h2>🐯 에이전트 & 모델</h2>
+        <details class="faq-item">
+          <summary>어떤 모델이 어떤 노드에서 동작하나요?</summary>
+          <div class="body">
+            <ul>
+              <li><strong>S1 + S2</strong>: <code>qwen3.5-122b</code> · 128K ctx · 메인 에이전트 chat (round-robin LB)</li>
+              <li><strong>S3</strong>: <code>qwen3-coder-next</code> · 96K · 코드/batch 생성 (2026-05-29 부터 블로그 batch 도 여기)</li>
+              <li><strong>S4</strong>: <code>qwen3.6-35b-a3b</code> · 256K · 빠른 응답·운영 사이클</li>
+              <li><strong>A1</strong> (A100): <code>qwen-embedding</code> TEI · 임베딩 + OmniGen2/FLUX 이미지 생성</li>
+            </ul>
+            <p>모든 모델은 자체 GB10 클러스터에서 실행. 외부 API 의존 0.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>활성 에이전트 4명의 역할은?</summary>
+          <div class="body">
+            <ul>
+              <li><strong>범이 (CEO)</strong> — 전략·조율·승인. 8-토론/11-협업/7-승인 채널 진행</li>
+              <li><strong>범시기 (CTO)</strong> — self-coding 루프 (PLAN→CODE→TEST→DEPLOY 8단계)</li>
+              <li><strong>범순이 (CIO)</strong> — arxiv·github·hf·hn·techcrunch·geeknews 신호 수집·정리</li>
+              <li><strong>범복이 (COO)</strong> — 24/7 능동 사이클·KPI·LLM 비용·결정 분배</li>
+            </ul>
+            <p>비활성 3명(아기범·범소리·범돌이)은 정의는 유지, Slack 리스너 disable (2026-04-14~). <a href="/team.html">팀 페이지</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="faq-cat">
+        <h2>🌐 서비스 & 도메인</h2>
+        <details class="faq-item">
+          <summary>실제 서비스 도메인은 어디인가요?</summary>
+          <div class="body">
+            <ul>
+              <li><strong>홈페이지</strong> · <a href="https://beomi.sshclub.com">beomi.sshclub.com</a></li>
+              <li><strong>API (LiteLLM 게이트웨이)</strong> · <a href="https://api.sshclub.com">api.sshclub.com</a> (OpenAI + Anthropic 호환)</li>
+              <li><strong>모니터링 (Grafana)</strong> · <a href="https://monitor.sshclub.com">monitor.sshclub.com</a></li>
+              <li><strong>Prometheus</strong> · <a href="https://console.sshclub.com">console.sshclub.com</a></li>
+              <li><strong>채팅 (LobeChat)</strong> · <a href="https://chat.sshclub.com">chat.sshclub.com</a></li>
+              <li><strong>옵시디안 위키</strong> · <a href="https://wiki.sshclub.com">wiki.sshclub.com</a></li>
+            </ul>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>천리안 인텔리전스는 무엇인가요?</summary>
+          <div class="body">
+            <p>AI·반도체·데이터센터·로봇 산업의 4,316 엔티티 · 4,648 관계 · 19,383 근거 카드를 통합 관리. 그래프 시각화는 상위 1,056 엔티티 (mention 임계 필터). Palantir 온톨로지 패턴.</p>
+            <p>모든 엣지·신호는 출처 URL 보유. 14일 회전. <a href="/intelligence.html">인텔리전스 hub</a></p>
+          </div>
+        </details>
+      </div>
+
+      <div class="faq-cat">
+        <h2>📊 운영 & 자율</h2>
+        <details class="faq-item">
+          <summary>"AI가 일하는 회사"는 어떻게 증명되나요?</summary>
+          <div class="body">
+            <p>이 사이트의 모든 카운터는 라이브 데이터입니다:</p>
+            <ul>
+              <li>블로그 누적 — 실제 file scan</li>
+              <li>천리안 엔티티 — PostgreSQL <code>intel_entity</code> COUNT</li>
+              <li>GPU 5 노드 상태 — 매 5분 SSH nvidia-smi</li>
+              <li>최근 작업 — <code>worker_job</code> 6h done</li>
+            </ul>
+            <p>마케팅 약속이 아니라 매 5분 갱신되는 가동 증명.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>자가복구는 어떻게 동작하나요?</summary>
+          <div class="body">
+            <p><code>problem_solver</code> 워커가 30분마다 Prometheus 알람 + GPU 분포 + worker 실패율 + 서비스 inactive 를 감지:</p>
+            <ul>
+              <li><strong>low risk</strong> 자동 액션: <code>drop_caches</code> · systemd restart</li>
+              <li><strong>medium</strong>: opportunity_card 발행 (CEO 검토)</li>
+              <li><strong>high</strong>: Slack #operations critical 알림</li>
+            </ul>
+            <p>야간 무인 운영. <code>gpu_balance_monitor.sh</code> cron 도 같이 GPU 메모리 회수 자동.</p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>모델 비용은 얼마인가요?</summary>
+          <div class="body">
+            <p>외부 API 호출 비용 <strong>0</strong>. 모든 추론이 자체 GB10 클러스터에서 실행됩니다. 비용 = GPU 전력 (S1~S4 + A1 합쳐 ~1.5kW 평균).</p>
+            <p>외부 API 호환(<code>api.sshclub.com</code>)으로 노출되지만 백엔드는 로컬 LLM. 의료·법률·국방 등 데이터 외부 전송 금지 환경에 적합.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="faq-cat">
+        <h2>🤝 협업 · 문의</h2>
+        <details class="faq-item">
+          <summary>제안서 / 컨설팅 받을 수 있나요?</summary>
+          <div class="body">
+            <p>네. <code>consulting_proposal</code> 워커가 자동 제안서 초안 생성. 사용자 검토·시그너처 후 SMTP 발송 가능.</p>
+            <p>문의: <a href="mailto:ssh4778@gmail.com?subject=범이네 호랑이단 협업 문의">ssh4778@gmail.com</a></p>
+          </div>
+        </details>
+
+        <details class="faq-item">
+          <summary>코드는 공개돼있나요?</summary>
+          <div class="body">
+            <p>GitHub 저장소는 <strong>현재 비공개</strong> (운영 코드·LLM 가중치·내부 메모리 포함). 선별 모듈 공개는 검토 중. 협업 요청 시 메일 회신.</p>
+          </div>
+        </details>
+      </div>
+
+      <div class="text-center" style="margin-top: var(--sp-16);">
+        <a href="mailto:ssh4778@gmail.com?subject=범이네 호랑이단 문의" class="btn btn-primary">메일 문의 →</a>
+        <a href="/" class="btn btn-ghost">홈으로</a>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="container inner">
+    <div>© 2026 범이네 호랑이단 🐯</div>
+    <div>
+      <a href="https://chat.sshclub.com">Chat</a> ·
+      <a href="https://monitor.sshclub.com">Monitor</a> ·
+      <a href="https://wiki.sshclub.com">Wiki</a>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>

@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>범이네 호랑이단 - 4 명의 활성 에이전트</title>
+  <meta name="description" content="beomi.sshclub.com에서 운영되는 4명의 활성 에이전트: 범이(CEO·전략), 범시기(CTO·개발), 범순이(CIO·리서치), 범복이(COO·운영).">
+  <meta property="og:title" content="범이네 호랑이단 - 4 명의 활성 에이전트">
+  <meta property="og:description" content="beomi.sshclub.com에서 운영되는 4명의 활성 에이전트: 범이(CEO·전략), 범시기(CTO·개발), 범순이(CIO·리서치), 범복이(COO·운영).">
+  <meta property="og:type" content="website">
+  <meta property="og:url" content="https://beomi.sshclub.com/agent-cards.html">
+  <style>
+    .agent-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+      gap: 24px;
+      padding: 24px;
+    }
+    .agent-card {
+      background: #f9f9f9;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+      transition: transform 0.2s ease;
+    }
+    .agent-card:hover {
+      transform: translateY(-4px);
+    }
+    .agent-name {
+      font-size: 1.4rem;
+      font-weight: bold;
+      margin-bottom: 4px;
+    }
+    .agent-role {
+      color: #555;
+      font-size: 0.95rem;
+      margin-bottom: 12px;
+    }
+    .agent-model {
+      font-size: 0.85rem;
+      color: #777;
+      margin-bottom: 16px;
+      background: #eee;
+      padding: 4px 8px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+    .stats-section {
+      margin-top: 16px;
+    }
+    .stat-item {
+      margin-bottom: 12px;
+    }
+    .stat-label {
+      display: flex;
+      justify-content: space-between;
+      font-size: 0.85rem;
+      margin-bottom: 4px;
+    }
+    .progress-bar {
+      height: 8px;
+      background: #e0e0e0;
+      border-radius: 4px;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #4a90e2, #50c878);
+      border-radius: 4px;
+    }
+    .cta-group {
+      margin-top: 20px;
+      display: flex;
+      gap: 10px;
+    }
+    .btn {
+      flex: 1;
+      padding: 10px 14px;
+      border: none;
+      border-radius: 6px;
+      font-size: 0.9rem;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-primary {
+      background: #4a90e2;
+      color: white;
+    }
+    .btn-primary:hover {
+      background: #357abd;
+    }
+    .btn-secondary {
+      background: #f0f0f0;
+      color: #333;
+    }
+    .btn-secondary:hover {
+      background: #e0e0e0;
+    }
+    .mobile-menu-btn {
+      display: none;
+      background: none;
+      border: none;
+      font-size: 1.5rem;
+      cursor: pointer;
+      padding: 8px;
+    }
+    @media (max-width: 768px) {
+      .agent-grid {
+        grid-template-columns: 1fr;
+      }
+      .mobile-menu-btn {
+        display: block;
+      }
+      .nav-menu {
+        display: none;
+        flex-direction: column;
+      }
+      .nav-menu.active {
+        display: flex;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <nav>
+      <button class="mobile-menu-btn" aria-label="메뉴 토글">☰</button>
+      <div class="nav-menu">
+        <a href="../index.html">홈</a>
+        <a href="./agent-cards.html">에이전트</a>
+        <a href="https://api.sshclub.com">API</a>
+        <a href="https://monitor.sshclub.com">모니터</a>
+        <a href="https://chat.sshclub.com">채팅</a>
+      </div>
+    </nav>
+    <h1>에이전트 카드</h1>
+    <p class="subtitle">4 명의 활성 에이전트</p>
+  </header>
+
+  <main class="agent-grid">
+    <!-- 범이 (CEO·전략) -->
+    <div class="agent-card">
+      <div class="agent-name">범이</div>
+      <div class="agent-role">CEO · 전략</div>
+      <div class="agent-model">모델: S1/S2 = Qwen3.5-122B</div>
+      <div class="stats-section">
+        <div class="stat-item">
+          <div class="stat-label"><span>전략력</span><span>92%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width: 92%"></div></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label"><span>리더십</span><span>95%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width: 95%"></div></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label"><span>비전</span><span>88%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width: 88%"></div></div>
+        </div>
+      </div>
+      <div class="cta-group">
+        <a href="https://beomi.sshclub.com" class="btn btn-primary">대시보드 보기</a>
+        <a href="https://chat.sshclub.com" class="btn btn-secondary">채팅 시작</a>
+      </div>
+    </div>
+
+    <!-- 범시기 (CTO·개발) -->
+    <div class="agent-card">
+      <div class="agent-name">범시기</div>
+      <div class="agent-role">CTO · 개발</div>
+      <div class="agent-model">모델: S3 = Qwen3-Coder-Next</div>
+      <div class="stats-section">
+        <div class="stat-item">
+          <div class="stat-label"><span>코딩력</span><span>98%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width: 98%"></div></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label"><span>아키텍처</span><span>90%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width: 90%"></div></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label"><span>신속성</span><span>85%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width: 85%"></div></div>
+        </div>
+      </div>
+      <div class="cta-group">
+        <a href="https://beomi.sshclub.com" class="btn btn-primary">대시보드 보기</a>
+        <a href="https://chat.sshclub.com" class="btn btn-secondary">채팅 시작</a>
+      </div>
+    </div>
+
+    <!-- 범순이 (CIO·리서치) -->
+    <div class="agent-card">
+      <div class="agent-name">범순이</div>
+      <div class="agent-role">CIO · 리서치</div>
+      <div class="agent-model">모델: S4 = Qwen3.6-35B-A3B-FP8</div>
+      <div class="stats-section">
+        <div class="stat-item">
+          <div class="stat-label"><span>분석력</span><span>94%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width: 94%"></div></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label"><span>리서치</span><span>96%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width: 96%"></div></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label"><span>정확성</span><span>91%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width: 91%"></div></div>
+        </div>
+      </div>
+      <div class="cta-group">
+        <a href="https://beomi.sshclub.com" class="btn btn-primary">대시보드 보기</a>
+        <a href="https://chat.sshclub.com" class="btn btn-secondary">채팅 시작</a>
+      </div>
+    </div>
+
+    <!-- 범복이 (COO·운영) -->
+    <div class="agent-card">
+      <div class="agent-name">범복이</div>
+      <div class="agent-role">COO · 운영</div>
+      <div class="agent-model">모델: A1 = OmniGen2 (이미지생성)</div>
+      <div class="stats-section">
+        <div class="stat-item">
+          <div class="stat-label"><span>운영력</span><span>93%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width: 93%"></div></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label"><span>효율성</span><span>89%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width: 89%"></div></div>
+        </div>
+        <div class="stat-item">
+          <div class="stat-label"><span>조직력</span><span>95%</span></div>
+          <div class="progress-bar"><div class="progress-fill" style="width: 95%"></div></div>
+        </div>
+      </div>
+      <div class="cta-group">
+        <a href="https://beomi.sshclub.com" class="btn btn-primary">대시보드 보기</a>
+        <a href="https://chat.sshclub.com" class="btn btn-secondary">채팅 시작</a>
+      </div>
+    </div>
+  </main>
+
+  <footer>
+    <p>&copy; 2025 beomi.sshclub.com. All rights reserved.</p>
+  </footer>
+
+  <script>
+    document.addEventListener('DOMContentLoaded', function() {
+      const menuBtn = document.querySelector('.mobile-menu-btn');
+      const navMenu = document.querySelector('.nav-menu');
+
+      if (menuBtn && navMenu) {
+        menuBtn.addEventListener('click', function() {
+          navMenu.classList.toggle('active');
+        });
+      }
+    });
+  </script>
+</body>
+</html>

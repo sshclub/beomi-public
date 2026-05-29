@@ -1,0 +1,12 @@
+# 환경/시크릿
+.env
+.env.*
+*.key
+*.pem
+
+# 로그/임시
+*.log
+*.bak
+node_modules/
+__pycache__/
+.DS_Store

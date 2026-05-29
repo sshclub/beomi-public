@@ -1,0 +1,47 @@
+{
+  "ts": "2026-05-29T15:30:05.273672+00:00",
+  "ts_kst": "2026-05-30 00:30 KST",
+  "counters": {
+    "blog_total": 70,
+    "blog_files": 123,
+    "entity_total": 4386,
+    "relation_total": 4734,
+    "fact_card_total": 19403,
+    "opportunity_active": 0,
+    "agent_active": 4,
+    "gpu_nodes": 5,
+    "days_active": 55
+  },
+  "gpu_status": [
+    {
+      "node": "gb10-server1",
+      "util": 94,
+      "temp": 74,
+      "state": "up"
+    },
+    {
+      "node": "gb10-server2",
+      "util": 96,
+      "temp": 86,
+      "state": "up"
+    },
+    {
+      "node": "gb10-server3",
+      "util": 0,
+      "temp": 53,
+      "state": "up"
+    },
+    {
+      "node": "gb10-server4",
+      "util": 0,
+      "temp": 47,
+      "state": "up"
+    },
+    {
+      "node": "a100-server1",
+      "util": 0,
+      "temp": 57,
+      "state": "up"
+    }
+  ]
+}

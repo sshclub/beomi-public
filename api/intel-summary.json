@@ -1,0 +1,114 @@
+{
+  "entity_total": 4386,
+  "relation_total": 4734,
+  "fact_card": 19403,
+  "opportunity_active": 0,
+  "by_type": [
+    {
+      "type": "TECHNOLOGY",
+      "count": 3122
+    },
+    {
+      "type": "PRODUCT",
+      "count": 888
+    },
+    {
+      "type": "ORGANIZATION",
+      "count": 296
+    },
+    {
+      "type": "EVENT",
+      "count": 37
+    },
+    {
+      "type": "LOCATION",
+      "count": 25
+    },
+    {
+      "type": "PERSON",
+      "count": 18
+    }
+  ],
+  "recent_entities": [
+    {
+      "name": "InternLM2",
+      "type": "PRODUCT"
+    },
+    {
+      "name": "ModelTC/LightCompress",
+      "type": "PRODUCT"
+    },
+    {
+      "name": "PJM Interconnection",
+      "type": "ORGANIZATION"
+    },
+    {
+      "name": "ScriptHOI",
+      "type": "PRODUCT"
+    },
+    {
+      "name": "DART",
+      "type": "PRODUCT"
+    },
+    {
+      "name": "작업 보드",
+      "type": "PRODUCT"
+    },
+    {
+      "name": "cotomi Act",
+      "type": "PRODUCT"
+    },
+    {
+      "name": "LinkForge",
+      "type": "PRODUCT"
+    },
+    {
+      "name": "Project Chrono",
+      "type": "PRODUCT"
+    },
+    {
+      "name": "MemReranker",
+      "type": "PRODUCT"
+    },
+    {
+      "name": "ARISE",
+      "type": "PRODUCT"
+    },
+    {
+      "name": "ROME 파이프라인",
+      "type": "PRODUCT"
+    },
+    {
+      "name": "Enwar 3.0",
+      "type": "PRODUCT"
+    },
+    {
+      "name": "FairEnc",
+      "type": "PRODUCT"
+    },
+    {
+      "name": "WALDO",
+      "type": "PRODUCT"
+    },
+    {
+      "name": "cogito-v1-preview-qwen-32B",
+      "type": "PRODUCT"
+    },
+    {
+      "name": "MultiWikiQA",
+      "type": "PRODUCT"
+    },
+    {
+      "name": "ACII-DaiKon",
+      "type": "PRODUCT"
+    },
+    {
+      "name": "Gemma 4-E4B-4bit",
+      "type": "PRODUCT"
+    },
+    {
+      "name": "VideoMME",
+      "type": "PRODUCT"
+    }
+  ]
+}
